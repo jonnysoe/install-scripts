@@ -40,7 +40,11 @@ if [[ -z "`apt-key list | grep -i docker`" ]]; then
 fi
 
 # Add Docker repo
-sudo add-apt-repository "deb https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+source /etc/os-release
+sudo add-apt-repository "deb https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME} stable"
+
+# @todo use new alternative method to add-apt-repository instead of apt-key which is deprecated
+# echo "deb [signed-by=/etc/apt/trusted.gpg.d/docker.gpg] https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 # Install Docker Engine
 sudo apt update

@@ -1,5 +1,10 @@
 # Run with:
-# powershell -ExecutionPolicy Unrestricted -File install_rust.ps1
+# Invoke-WebRequest -Uri https://raw.githubusercontent.com/jonnysoe/install-scripts/refs/heads/main/install_rust.ps1 -UseBasicParsing -OutFile install_rust.ps1
+# powershell -ExecutionPolicy RemoteSigned -File install_rust.ps1
+# Or without additional download:
+# Invoke-RestMethod -Uri https://raw.githubusercontent.com/jonnysoe/install-scripts/refs/heads/main/install_rust.ps1 | Invoke-Expression
+# If user haven't set the execution policy, they may need to run:
+# Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 function Make-Directory {
     param (
@@ -104,7 +109,10 @@ function Install-Rustup {
         }
         if (Test-Path $file) {
             "Installing rustup..." | Out-Host
-            Start-Process $file -ArgumentList "-y" -Wait -NoNewWindow -PassThru > $null
+
+            # Start-Process -NoNewWindow requires a full path to the executable
+            $fullPath = (Resolve-Path -LiteralPath $file).ProviderPath
+            Start-Process -FilePath $fullPath -ArgumentList "-y" -Wait -NoNewWindow -PassThru > $null
 
             Add-Path "$env:USERPROFILE\.cargo\bin" $true
         }

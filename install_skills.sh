@@ -7,7 +7,7 @@ add-skill() {
     echo "Adding skill: $dir"
 
     # Make symbolic link to skill name
-    [[ -d "$HOME/.agent/skills/${name}" ]] || ln -s "$dir" "$HOME/.agent/skills/${name}"
+    [[ -d "$HOME/.agents/skills/${name}" ]] || ln -s "$dir" "$HOME/.agents/skills/${name}"
     return 0
 }
 
@@ -32,7 +32,7 @@ add-rust() {
 }
 
 main() {
-    mkdir -p "$HOME/.agent/skills"
+    mkdir -p "$HOME/.agents/skills"
     add-rust
     return $?
 }

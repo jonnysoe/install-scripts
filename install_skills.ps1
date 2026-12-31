@@ -29,7 +29,7 @@ function Add-Skill {
     $SkillName = Split-Path -Path $SkillPath -Leaf
 
     # Make junction link to skill name
-    $LinkPath = "$env:USERPROFILE\.agent\skills\$SkillName"
+    $LinkPath = "$env:USERPROFILE\.agents\skills\$SkillName"
     if (-Not (Test-Path $LinkPath)) {
         New-Item -ItemType Junction -Path $LinkPath -Target $SkillPath > $null
     }
@@ -56,7 +56,7 @@ function Add-Rust {
 }
 
 function Main {
-    Make-Directory -Path "$env:USERPROFILE\.agent\skills"
+    Make-Directory -Path "$env:USERPROFILE\.agents\skills"
     $ret = Add-Rust
     return $ret
 }
